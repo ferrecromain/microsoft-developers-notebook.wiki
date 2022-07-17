@@ -1,10 +1,10 @@
-Swagger est une collection d'outils permettant de concevoir, générer et **documenter** des API REST. Il respose sur la spécification *OpenAPI* et est implémenté en ASP.NET Core à travers *SwashBuckle*.
+Swagger is a collection of tools for designing, generating and **documenting** REST APIs. It is based on the *OpenAPI* specification and is implemented in ASP.NET Core through *SwashBuckle*.
 
-# Installer et configurer SwashBuckle
+# Installing and configuring SwashBuckle
 
-Installons le paquet nuget [Swashbuckle.AspNetCore](https://www.nuget.org/packages/Swashbuckle.AspNetCore/) dans le projet d'application Web API que nous souhaitons documenter.
+Let's install the nuget package [Swashbuckle.AspNetCore](https://www.nuget.org/packages/Swashbuckle.AspNetCore/) in the Web API application project we want to document.
 
-Ensuite dans le fichier ```startup.cs```, ajoutons dans la collection de services (méthode ```ConfigureService```) le générateur Swagger :
+In the file ```startup.cs```, let's add in the service collection (method ```ConfigureService```) the Swagger generator:
 
 ```csharp
 services.AddSwaggerGen(c =>
@@ -18,10 +18,9 @@ services.AddSwaggerGen(c =>
 });
 ```
 
-Puis activons les intergiciels (méthode ```Configure```) pour dans l'ordre :
-
-1. Servir le point de terminaison Swagger contenant la spécification OpenAPI au format JSON.
-2. Servir l'application web Swagger UI.
+Then let's activate the middleware (method ```Configure```) to:
+1. Serve the Swagger endpoint containing the OpenAPI specification in JSON format.
+2. Serve the Swagger UI web application.
 
 ```csharp
 app.UseSwagger();
@@ -31,7 +30,7 @@ app.UseSwaggerUI(c =>
 });
 ```
 
-Enfin dans le fichier de configuration du projet, nous souhaitons pouvoir générer le fichier ```/bin/<NomDuProjet>.xml``` contenant l'ensemble de la documentation XML et ne pas être averti des membres publiques non documentés
+Finally in the project configuration file, we want to be able to generate the ```/bin/<ProjectName>.xml``` file containing all the XML documentation and not be notified of undocumented public members.
 
 ```xml
 <PropertyGroup>
@@ -41,11 +40,11 @@ Enfin dans le fichier de configuration du projet, nous souhaitons pouvoir géné
 </PropertyGroup>
 ```
 
-A présent si nous démarrons notre projet, et que nous souhaitons accéder à l'adresse ```/swagger/v1/swagger.json``` précedemment définie, nous obtiendrons la spécification OpenAPI courante de notre application.
+Now if we start our project, and access the address ```/swagger/v1/swagger.json``` previously defined, we will get the current OpenAPI specification of our application.
 
-# Documenter ses points de terminaisons
+# Documenting its endpoints
 
-Dans le contrôleur d'exemple ci dessous, un jeu d'attributs et de commentaires XML ont été utilisés afin de le documenter ainsi que son point de terminaison
+In the following controller, a set of XML attributes and comments have been used to document it and its endpoint :
 
 ```csharp
 /// <summary>
@@ -73,6 +72,6 @@ public class FelinesController : ControllerBase
 }
 ```
 
-A partir du code précedent, **SwaggerUI** sera en mesure de nous founir la documentation suivante à l'adresse ```/swagger/index.html``` :
+From the above code, **SwaggerUI** will be able to provide us with the following documentation at ```/swagger/index.html``` :
 
 ![Documentation de l'API via Swagger UI](/media/development/swagger/swagger-ui.png)
