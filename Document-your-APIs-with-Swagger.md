@@ -72,6 +72,4 @@ public class FelinesController : ControllerBase
 }
 ```
 
-From the above code, **SwaggerUI** will be able to provide us with the following documentation at ```/swagger/index.html``` :
-
-![Documentation de l'API via Swagger UI](/media/development/swagger/swagger-ui.png)
+From the above code, **SwaggerUI** will be able to provide us the documentation at the following address: ```/swagger/index.html```.
