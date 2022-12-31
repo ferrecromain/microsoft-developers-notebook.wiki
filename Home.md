@@ -1,5 +1,3 @@
-This wiki lists my publications related to computer science and more particularly under **Microsoft** environment.
+Ce wiki rassemble mes publications liées à l'informatique est plus particulièrement sous environnement **Microsoft**.
 
-A search filter on the sidebar is available in order to access more quickly to the article you are looking for. It is based on the title of the article.
-
-If you have an error or a suggestion to bring up, you can do it by **creating a ticket** or even through a **pull request**, and I will be pleased to exchange with you.
+Si vous remarquez une erreur ou avez une suggestion, vous pouvez m'en faire part en **créant un ticket** ou bien à travers une **pull request**, je serai de les prendre en compte.
