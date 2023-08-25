@@ -3,12 +3,36 @@
 Le patron de conception **adaptateur** (adapter) autorise l'interface (API) d'une classe existante, à être réutilisée par une autre classe pour fournir une autre interface. 
 Il est souvent utilisé pour rendre des classes existantes compatibles entre elles sans modifier leurs codes.
 
+## Diagramme
+
+```mermaid
+classDiagram
+    class Client
+
+    class ITarget {
+        <<interface>>
+        +Request()
+    }
+
+    class Adapter {
+        +Request()
+    }
+
+    class Adaptee {
+        +SpecificRequest()
+    }
+
+    ITarget <|-- Client
+    ITarget<|..Adapter
+    Adaptee <|-- Adapter
+    note for Adapter "adaptee.specificRequest()"
+```
+
 ## Exemple
 
-Dans l'exemple ci-dessous, nous avons un client *HTTP* et un client *FTP* ayant chacun leur propre structure d'API. 
-Nous souhaitons disposer d'une **API commune** à ces deux types de clients, pour les besoins de notre application.
+Une entreprise possède différentes machines où sont enregistré des fichiers de reportings, chacune d'elle dispose de protocoles différents pour les télécharger.
 
-> **NOTE** : Dans un soucis de simplicité, seul les mechanismes de téléchargement ont été adaptés
+A partir d'un client *HTTP* et d'un client *FTP* ayant chacun leur propre structure d'API, nous allons mettre en place une **API commune** pour ces deux types de clients :
 
 ```csharp
 /// <summary>
@@ -78,7 +102,7 @@ public class FtpClientAdapter : IClient
 }
 ```
 
-Dans l'exemple ci dessous nous souhaitons télécharger un fichier de reporting depuis chaque serveur (représentant un département) d'une grande entreprise. Seulement tous les serveurs n'utilisent pas le même protocole :
+Nous pouvons ensuite l'utiliser de la façon suivante, sans nous soucier des spécificités de chaque clients et de la gestion de leurs comportements respectifs.
 
 ```csharp
 ...
@@ -100,5 +124,3 @@ foreach(Server server in servers)
 }
 ...
 ```
-
-Sans application du patron de conception, il aurait fallu spécifier pour chaque client : quelle méthode utiliser avec quels arguments et quelles logiques de gestion de chaque comportement.
