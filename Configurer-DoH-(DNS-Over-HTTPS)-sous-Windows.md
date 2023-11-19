@@ -40,9 +40,8 @@ Nous constatons avec ```Get-DNSClientDohServerAddress``` que le nouveau serveur 
 ```
 185.216.27.142       False              False       https://doh.42l.fr/dns-query
 ```
-:::Note 
-* Des annuaires de serveurs DoH existent, tel que [celui tenu par AzagraMac](https://github.com/AzagraMac/ServersDoH/blob/main/README.md) sur Github.
-* Si nous souhaitons supprimer ou modifier ultérieurement une entrée, nous pouvons faire respectivement appel aux commandes ```Remove-DnsClientDohServerAddress``` et ```Set-DnsClientDohServerAddress```.
+> **NOTE** :
+Si nous souhaitons supprimer ou modifier ultérieurement une entrée, nous pouvons faire respectivement appel aux commandes ```Remove-DnsClientDohServerAddress``` et ```Set-DnsClientDohServerAddress```.
 :::
 
 ## Configurer le client DNS
@@ -64,7 +63,7 @@ Wi-Fi                     Killer(R) Wi-Fi 6 AX1650i 160MHz Wir...       6 Discon
 Connexion réseau Bluet... Bluetooth Device (Personal Area Netw...       4 Disconnected 94-E7-0B-A1-AD-DC         3 Mbps
 ```
 
-Nous décidons que l'interface ```Ethernet```, à savoir la *connection filaire*, doit à présent utiliser les serveurs DNS de [association 42l](https://42l.fr/Service-DoH) :
+Nous décidons que l'interface ```Ethernet```, à savoir la *connection filaire*, doit à présent utiliser le serveur DNS de l'[association La Contre-Voie](https://lacontrevoie.fr/services/doh/) :
 
 ```powershell
 Set-DnsClientServerAddress -InterfaceIndex 10 -ServerAddresses ("185.216.27.142")
@@ -83,6 +82,15 @@ InterfaceAlias               Interface Address ServerAddresses
 Ethernet                            10 IPv4    {185.216.27.142}
 Ethernet                            10 IPv6    {}
 ```
+
+## Forcer l'utilisation de Doh
+
+Par défaut Doh n'est pas activé, pour s'y faire nous nous rendons dans les [paramètres windows](ms-settings:network) et suivons les étapes suivantes :
+
+1. Choisir l'**interface réseau** à configurer (Ethernet, WiFi ...)
+2. Dans le paramètre *Attribution du serveur DNS*, cliquer sur le bouton *Modifier*
+3. Sur la ou les versions des protocoles IP activés, pour chaque DNS, cliquer sur le menu déroulant *DNS sur HTTPS* et choisir l'option *Activé (modèle automatique)*
+4. Cliquer sur le bouton *Enregistrer* pour prendre en compte les modifications
 
 ## Vérifier que DoH est bien utilisé
 
